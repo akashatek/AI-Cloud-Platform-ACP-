@@ -8,12 +8,12 @@ pid=$!
 # Pause for Ollama to start.
 sleep 5
 
-echo "🔴 Retrieve llama3.2:1b model..."
-ollama pull llama3.2:1b
-echo "🟢 Done!"
-
 echo "🔴 Retrieve tinyllama:1.1b model..."
 ollama pull tinyllama:1.1b
+echo "🟢 Done!"
+
+echo "🔴 Retrieve llama3.1:8b model..."
+ollama pull llama3.1:8b
 echo "🟢 Done!"
 
 echo "🔴 Retrieve mxbai-embed-large embeddings..."

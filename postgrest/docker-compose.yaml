@@ -1,8 +1,8 @@
-name: acp
+name: aicp
 
 services:
   postgrest:
-    image: postgrest/postgrest:v14.3
+    image: postgrest/postgrest:v16.2
     container_name: postgrest
     ports:
       - "3000:3000"
@@ -11,10 +11,10 @@ services:
       PGRST_DB_SCHEMA: api
       PGRST_DB_ANON_ROLE: web_anon
     networks:
-      - acp_network
+      - aicp_net
   
   swagger:
-    image: swaggerapi/swagger-ui:v5.31.0
+    image: swaggerapi/swagger-ui:v5.33.0
     container_name: swagger
     ports:
       - "8080:8080"
@@ -23,8 +23,8 @@ services:
     environment:
       API_URL: http://localhost:3000/
     networks:
-      - acp_network
+      - aicp_net
 
 networks:
-  acp_network:
-    name: acp_network
+  aicp_net:
+    name: aicp_net
